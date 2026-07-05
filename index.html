@@ -1,24 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>moistfella</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>moistfella</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      max-width: 500px;
-      margin: 8% auto;
-      padding: 20px;
-      line-height: 1.5;
-      background-color: #ffffff;
-      color: #1f2328;
-    }
-    a { color: #0969da; text-decoration: none; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif; max-width: 500px; margin: 8% auto; padding: 20px; line-height: 1.5; background-color: #ffffff; color: #1f2328; }
+    a { color: #0969da; text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
     .profile { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
     .avatar { width: 64px; height: 64px; border-radius: 50%; border: 1px solid #d0d7de; }
-    .project { margin-top: 20px; padding-top: 16px; border-top: 1px solid #d0d7de; }
+    .repo-card { margin-top: 24px; padding: 20px; border: 1px solid #d0d7de; border-radius: 8px; background-color: #f6f8fa; }
+    ul { margin: 8px 0 12px 20px; padding: 0; color: #57606a; font-size: 0.9em; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -29,14 +20,33 @@
       <p style="margin: 4px 0 0 0; color: #57606a;">sup 👋. I'm just a moistfella, shake my hand 🤝.</p>
     </div>
   </div>
-
   <p style="color: #65717c; font-size: 0.9em; margin-top: 4px;">Just a moist fella.</p>
 
-  <div class="project">
-    <a href="https://github.com/moistfella/comic-book-downloader" target="_blank">comic-book-downloader</a>
-    <p style="margin-top: 4px; color: #57606a; font-size: 0.95em;">
-      A terminal-based Python tool to search, download, and rename comics with ease!
-    </p>
+  <div class="repo-card">
+    <a href="https://github.com/moistfella/comic-book-downloader" target="_blank" style="font-size: 1.05em;">comic-book-downloader</a>
+    <p style="margin: 6px 0 10px 0; color: #1f2328; font-size: 0.9em;">A terminal-based Python tool to search, download, and automatically rename comics from GetComics.org.</p>
+    <ul>
+      <li>🔍 Interactive terminal search and download</li>
+      <li>📦 Automated series run downloads (e.g. 1-10)</li>
+      <li>🔗 Smart link resolution via Playwright Chromium</li>
+    </ul>
+    <pre style="margin: 0 0 12px 0; padding: 8px; background: #ffffff; border: 1px solid #d0d7de; border-radius: 6px; font-family: monospace; font-size: 0.8em; overflow-x: auto; color: #1f2328;">git clone https://github.com/moistfella/comic-book-downloader.git</pre>
+    <details id="extra-section" style="display: none; margin-top: 12px; font-size: 0.9em;">
+      <summary id="extra-title" style="cursor: pointer; color: #0969da; font-weight: 600;"></summary>
+      <pre id="extra-content" style="margin-top: 8px; padding: 10px; background: #ffffff; border: 1px solid #d0d7de; border-radius: 6px; white-space: pre-wrap; font-family: monospace; font-size: 0.95em; color: #1f2328;"></pre>
+    </details>
   </div>
+
+  <script>
+    fetch('info.md').then(r => r.ok && r.text()).then(t => {
+      if (t && t.trim()) {
+        let lines = t.trim().split('\n'), title = "More Info";
+        if (lines[0].startsWith('#')) title = lines.shift().replace(/^#+\s*/, '');
+        document.getElementById('extra-title').textContent = title.trim();
+        document.getElementById('extra-content').textContent = lines.join('\n').trim();
+        document.getElementById('extra-section').style.display = 'block';
+      }
+    });
+  </script>
 </body>
 </html>
